@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>new down town | قائمة المشروبات - DRINKS MENU</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: {
+                            950: '#16110C',
+                            900: '#231B15',
+                            800: '#2F251D',
+                            700: '#423429',
+                        },
+                        gold: {
+                            400: '#DF9B46',
+                            500: '#C88435',
+                            600: '#A66923',
+                        },
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EB',
+                            200: '#EFE8DA',
+                            300: '#E2D6C1',
+                        },
+                        tealaccent: {
+                            600: '#1B5E63',
+                            700: '#14484C',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        english: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar hiding for horizontal category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth transitions */
+        .drawer-transition {
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .backdrop-transition {
+            transition: opacity 0.3s ease;
+        }
+        
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-espresso-900 font-cairo antialiased selection:bg-gold-500 selection:text-white pb-28">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HEADER SECTION (Inspired by the dark espresso & gold top banner)   -->
+    <!-- ===================================================================== -->
+    <header class="bg-espresso-900 text-cream-50 border-b-4 border-gold-500 shadow-lg relative overflow-hidden">
+        <!-- Subtle decorative radial glow -->
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 pt-6 pb-5 relative z-10">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <!-- Right Side: Arabic Title -->
+                <div class="text-center sm:text-right">
+                    <div class="inline-flex items-center gap-2 bg-espresso-800/80 border border-gold-500/30 px-3 py-1 rounded-full text-xs text-gold-400 mb-2">
+                        <span>☕</span>
+                        <span>أهلاً بكم في كافيه نيو داون تاون</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-cream-50">
+                        قائمة المشروبات
+                    </h1>
+                    <p class="font-english text-xs sm:text-sm tracking-[0.2em] text-cream-300 uppercase mt-0.5 font-semibold">
+                        DRINKS MENU
+                    </p>
+                </div>
+
+                <!-- Left Side: Brand Logo / Name -->
+                <div class="flex items-center gap-3 bg-espresso-950/60 px-3 py-2 rounded-2xl border border-gold-500/25 shadow-inner">
+                    <div class="text-center sm:text-left">
+                        <span class="font-english text-2xl sm:text-3xl font-bold tracking-wide text-gold-400 lowercase block leading-none">
+                            new down town
+                        </span>
+                        <span class="text-[11px] text-cream-300/80 block mt-1 font-tajawal">
+                            قهوة مختصة • مشروبات ساخنة وباردة
+                        </span>
+                    </div>
+                    <div class="bg-cream-50 p-1.5 rounded-xl border border-gold-400/60 shrink-0">
+                        <div id="menuQRCode" class="w-[96px] h-[96px]" aria-label="QR code to open the drinks menu"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="mt-5 relative">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="ابحث عن مشروبك المفضل (مثال: لاتيه، موهيتو، Latte)..." 
+                    class="w-full bg-espresso-800/90 text-cream-50 placeholder-cream-300/60 text-sm rounded-xl py-3 pr-11 pl-10 border border-espresso-700 focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-400/20 transition-all"
+                >
+                <!-- Search Icon -->
+                <svg class="w-5 h-5 text-gold-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <!-- Clear Search Button -->
+                <button id="clearSearchBtn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-cream-300 hover:text-white p-1" aria-label="مسح البحث">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. STICKY CATEGORY FILTER TABS                                        -->
+    <!-- ===================================================================== -->
+    <nav class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-300 shadow-sm">
+        <div class="max-w-4xl mx-auto px-3 py-2.5">
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button data-category="all" class="category-tab active shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-espresso-900 text-gold-400 shadow-sm">
+                    الكل <span class="font-english text-xs opacity-75 mr-1">All</span>
+                </button>
+                <button data-category="hot" class="category-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cream-200/70 text-espresso-800 hover:bg-cream-200">
+                    ☕ مشروبات ساخنة
+                </button>
+                <button data-category="cold" class="category-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cream-200/70 text-espresso-800 hover:bg-cream-200">
+                    🧊 مشروبات باردة
+                </button>
+                <button data-category="extras" class="category-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition-all bg-cream-200/70 text-espresso-800 hover:bg-cream-200">
+                    ✨ إضافات
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MENU SECTIONS CONTAINER                                            -->
+    <!-- ===================================================================== -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-5 space-y-8" id="menuContainer">
+        <!-- Menu sections and items will be dynamically rendered here -->
+    </main>
+
+    <!-- Empty Search State -->
+    <div id="emptySearchState" class="hidden max-w-md mx-auto text-center py-16 px-4">
+        <div class="text-5xl mb-3">🔍</div>
+        <h3 class="text-lg font-bold text-espresso-900">لم نجد مشروباً بهذا الاسم</h3>
+        <p class="text-sm text-espresso-700 mt-1">جرب البحث بكلمة أخرى أو تصفح جميع الأقسام</p>
+        <button id="resetFilterBtn" class="mt-4 px-5 py-2 bg-espresso-900 text-gold-400 rounded-xl text-sm font-bold hover:bg-espresso-800 transition">
+            عرض كل القائمة
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. FLOATING BOTTOM CART BAR                                           -->
+    <!-- ===================================================================== -->
+    <div id="floatingCartBar" class="fixed bottom-0 inset-x-0 z-40 p-3 sm:p-4 pointer-events-none translate-y-full transition-transform duration-300">
+        <div class="max-w-4xl mx-auto pointer-events-auto">
+            <button id="openCartBtn" class="w-full bg-espresso-900 hover:bg-espresso-800 text-cream-50 rounded-2xl p-3.5 sm:px-6 shadow-2xl border border-gold-500/40 flex items-center justify-between gap-3 transition-all active:scale-[0.99]">
+                <div class="flex items-center gap-3">
+                    <div class="relative bg-gold-500 text-espresso-950 w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-base shadow-md">
+                        <span id="cartBadgeCount">0</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-sm sm:text-base font-bold text-cream-50">مراجعة الطلب وإرساله</span>
+                        <span class="block text-xs text-cream-300">اضغط لعرض التفاصيل والطلب عبر واتساب</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-espresso-950/70 px-3.5 py-2 rounded-xl border border-gold-500/20">
+                    <span id="floatingTotalPrice" class="font-bold text-base sm:text-lg text-gold-400">0</span>
+                    <span class="text-xs text-cream-200">ج.م</span>
+                    <svg class="w-4 h-4 text-gold-400 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+                    </svg>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. SLIDE-UP CART DRAWER MODAL                                         -->
+    <!-- ===================================================================== -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div id="cartBackdrop" class="fixed inset-0 bg-espresso-950/75 backdrop-blur-xs opacity-0 backdrop-transition"></div>
+
+        <!-- Drawer Panel -->
+        <div id="cartDrawer" class="fixed bottom-0 inset-x-0 max-w-2xl mx-auto bg-cream-50 rounded-t-3xl shadow-2xl border-t-2 border-gold-500 max-h-[90vh] flex flex-col translate-y-full drawer-transition">
+            
+            <!-- Drag Handle & Header -->
+            <div class="p-4 pb-3 border-b border-cream-300 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-espresso-900 text-gold-400 flex items-center justify-center text-lg">🧾</span>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-espresso-900">سلة طلباتك</h2>
+                        <p class="text-xs text-espresso-700 font-english">new down town order</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="clearCartBtn" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold transition">
+                        إفراغ السلة
+                    </button>
+                    <button id="closeCartBtn" class="w-9 h-9 rounded-xl bg-cream-200 hover:bg-cream-300 text-espresso-900 flex items-center justify-center transition" aria-label="إغلاق">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Items List (Scrollable) -->
+            <div id="cartItemsContainer" class="p-4 overflow-y-auto space-y-3 flex-1">
+                <!-- Dynamic cart items -->
+            </div>
+
+            <!-- Order Options & WhatsApp Checkout Footer -->
+            <div class="p-4 bg-cream-100 border-t border-cream-300 space-y-3 shrink-0 rounded-b-none">
+                <!-- Table Number & Notes -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="sm:col-span-1">
+                        <label for="tableNumberInput" class="block text-xs font-bold text-espresso-800 mb-1">رقم الطاولة / تيك أواي</label>
+                        <input 
+                            type="text" 
+                            id="tableNumberInput" 
+                            placeholder="مثال: طاولة 4" 
+                            class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-sm text-espresso-900 focus:outline-none focus:border-gold-500"
+                        >
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="orderNotesInput" class="block text-xs font-bold text-espresso-800 mb-1">ملاحظات إضافية (اختياري)</label>
+                        <input 
+                            type="text" 
+                            id="orderNotesInput" 
+                            placeholder="مثال: سكر زيادة، بدون ثلج..." 
+                            class="w-full bg-white border border-cream-300 rounded-xl px-3 py-2 text-sm text-espresso-900 focus:outline-none focus:border-gold-500"
+                        >
+                    </div>
+                </div>
+
+                <!-- Summary Row -->
+                <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-cream-300">
+                    <span class="text-sm font-bold text-espresso-800">الإجمالي الكلي:</span>
+                    <div class="text-left">
+                        <span id="drawerTotalPrice" class="text-xl font-extrabold text-espresso-900">0</span>
+                        <span class="text-xs font-bold text-gold-600 mr-1">ج.م</span>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Submit Button -->
+                <button id="whatsappOrderBtn" class="w-full bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-[#25D366]/25 flex items-center justify-center gap-3 text-base transition-all">
+                    <!-- WhatsApp SVG Icon -->
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>اطلب عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Replaces alert) -->
+    <div id="toastNotification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-espresso-900 text-cream-50 border border-gold-500/50 px-4 py-2.5 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">تمت الإضافة إلى السلة</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC & MENU DATA                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ====================================================================
+         * إعدادات الكافيه ورقم الواتساب
+         * ====================================================================
+         */
+        const CAFE_CONFIG = {
+            nameAr: "كافيه نيو داون تاون",
+            nameEn: "new down town",
+            whatsappNumber: "201050457617", // رقم الواتساب الخاص بالكافيه (01050457617)
+            currency: "ج.م"
+        };
+
+        /**
+         * بيانات المنيو الكاملة مطابقة للصورة المرفقة
+         */
+        const MENU_DATA = [
+            // 1. مشروبات ساخنة (HOT DRINKS)
+            { id: "h1", category: "hot", ar: "شاي", en: "Tea", price: 25 },
+            { id: "h2", category: "hot", ar: "شاي أخضر", en: "Green Tea", price: 25 },
+            { id: "h3", category: "hot", ar: "نعناع", en: "Mint", price: 25 },
+            { id: "h4", category: "hot", ar: "ينسون", en: "Anise", price: 25 },
+            { id: "h5", category: "hot", ar: "قهوة", en: "Turkish Coffee", price: 35 },
+            { id: "h6", category: "hot", ar: "قهوة حليب", en: "Coffee with Milk", price: 50 },
+            { id: "h7", category: "hot", ar: "نسكافية بلاك", en: "Nescafe Black", price: 35 },
+            { id: "h8", category: "hot", ar: "نسكافية بلاك بالحليب", en: "Nescafe Black Milk", price: 50 },
+            { id: "h9", category: "hot", ar: "نسكافية", en: "Nescafe", price: 50 },
+            { id: "h10", category: "hot", ar: "اسبريسو سنجل", en: "Single Espresso", price: 55 },
+            { id: "h11", category: "hot", ar: "اسبريسو دبل", en: "Double Espresso", price: 70 },
+            { id: "h12", category: "hot", ar: "امريكانو", en: "Americano", price: 80 },
+            { id: "h13", category: "hot", ar: "لاتيه", en: "Latte", price: 110 },
+            { id: "h14", category: "hot", ar: "كابتشينو", en: "Cappuccino", price: 105 },
+            { id: "h15", category: "hot", ar: "كورتادو", en: "Cortado", price: 85 },
+            { id: "h16", category: "hot", ar: "فلات ويت", en: "Flat White", price: 95 },
+            { id: "h17", category: "hot", ar: "كرمل ميكاتو", en: "Caramel Macchiato", price: 130 },
+            { id: "h18", category: "hot", ar: "اسبرسو ميكاتو", en: "Espresso Macchiato", price: 65 },
+            { id: "h19", category: "hot", ar: "كوفي موكه", en: "Coffee Mocha", price: 120 },
+            { id: "h20", category: "hot", ar: "اسبانش لاتيه", en: "Spanish Latte", price: 140 },
+            { id: "h21", category: "hot", ar: "هوت شوكليت", en: "Hot Chocolate", price: 95 },
+            { id: "h22", category: "hot", ar: "كركديه", en: "Hibiscus", price: 40 },
+
+            // 2. مشروبات باردة (COLD DRINKS)
+            { id: "c1", category: "cold", ar: "ايس امريكانو", en: "Iced Americano", price: 80 },
+            { id: "c2", category: "cold", ar: "ايس لاتيه", en: "Iced Latte", price: 110 },
+            { id: "c3", category: "cold", ar: "ايس كابتشينو", en: "Iced Cappuccino", price: 105 },
+            { id: "c4", category: "cold", ar: "ايس كرمل ميكاتو", en: "Iced Caramel Macchiato", price: 130 },
+            { id: "c5", category: "cold", ar: "ايس موكه", en: "Iced Mocha", price: 120 },
+            { id: "c6", category: "cold", ar: "ايس شوكلت", en: "Iced Chocolate", price: 95 },
+            { id: "c7", category: "cold", ar: "ايس اسبانش لاتيه", en: "Iced Spanish Latte", price: 140 },
+            { id: "c8", category: "cold", ar: "ليمون", en: "Lemon", price: 45 },
+            { id: "c9", category: "cold", ar: "ليمون نعناع", en: "Lemon Mint", price: 55 },
+            { id: "c10", category: "cold", ar: "موهيتو", en: "Mojito", price: 75 },
+            { id: "c11", category: "cold", ar: "آيس كركديه", en: "Iced Hibiscus", price: 45, note: "سعر مقترح" },
+
+            // 3. إضافات (EXTRAS)
+            { id: "e1", category: "extras", ar: "فليفر : فانيلا - كرمل - بندق", en: "Flavor: Vanilla - Caramel - HazelNut", price: 15 },
+            { id: "e2", category: "extras", ar: "باكت شاي", en: "Tea Bag", price: 10 },
+            { id: "e3", category: "extras", ar: "باكت نعناع", en: "Mint Tea Bag", price: 10 },
+            { id: "e4", category: "extras", ar: "حليب", en: "Milk", price: 10 }
+        ];
+
+        const CATEGORIES_META = [
+            {
+                key: "hot",
+                titleAr: "مشروبات ساخنة",
+                titleEn: "HOT DRINKS",
+                accentColor: "text-gold-600",
+                borderColor: "border-espresso-800",
+                badgeBg: "bg-gold-500/15 text-gold-600",
+                icon: "☕"
+            },
+            {
+                key: "cold",
+                titleAr: "مشروبات باردة",
+                titleEn: "COLD DRINKS",
+                accentColor: "text-tealaccent-600",
+                borderColor: "border-tealaccent-600",
+                badgeBg: "bg-tealaccent-600/15 text-tealaccent-700",
+                icon: "🧊"
+            },
+            {
+                key: "extras",
+                titleAr: "إضافات",
+                titleEn: "EXTRAS",
+                accentColor: "text-gold-600",
+                borderColor: "border-espresso-800",
+                badgeBg: "bg-gold-500/15 text-gold-600",
+                icon: "✨"
+            }
+        ];
+
+        // Application State
+        let currentCategory = "all";
+        let searchQuery = "";
+        let cart = {}; // { itemId: quantity }
+        let toastTimeout = null;
+
+        // DOM Elements
+        const menuContainer = document.getElementById("menuContainer");
+        const emptySearchState = document.getElementById("emptySearchState");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const resetFilterBtn = document.getElementById("resetFilterBtn");
+        const categoryTabs = document.querySelectorAll(".category-tab");
+
+        const floatingCartBar = document.getElementById("floatingCartBar");
+        const openCartBtn = document.getElementById("openCartBtn");
+        const cartBadgeCount = document.getElementById("cartBadgeCount");
+        const floatingTotalPrice = document.getElementById("floatingTotalPrice");
+
+        const cartModal = document.getElementById("cartModal");
+        const cartBackdrop = document.getElementById("cartBackdrop");
+        const cartDrawer = document.getElementById("cartDrawer");
+        const closeCartBtn = document.getElementById("closeCartBtn");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+        const cartItemsContainer = document.getElementById("cartItemsContainer");
+        const drawerTotalPrice = document.getElementById("drawerTotalPrice");
+        const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
+        const tableNumberInput = document.getElementById("tableNumberInput");
+        const orderNotesInput = document.getElementById("orderNotesInput");
+
+        /**
+         * Show brief non-intrusive notification
+         */
+        function showToast(message, icon = "✅") {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = message;
+            document.getElementById("toastIcon").textContent = icon;
+            
+            toast.classList.remove("opacity-0");
+            toast.classList.add("opacity-100");
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0");
+            }, 1800);
+        }
+
+        /**
+         * Render Menu Sections & Items
+         */
+        function renderMenu() {
+            menuContainer.innerHTML = "";
+            let totalVisibleItems = 0;
+
+            const normalizedQuery = searchQuery.trim().toLowerCase();
+
+            CATEGORIES_META.forEach(catMeta => {
+                // Filter by active category tab
+                if (currentCategory !== "all" && currentCategory !== catMeta.key) {
+                    return;
+                }
+
+                // Filter items within category by search query
+                const items = MENU_DATA.filter(item => {
+                    if (item.category !== catMeta.key) return false;
+                    if (!normalizedQuery) return true;
+                    return (
+                        item.ar.toLowerCase().includes(normalizedQuery) ||
+                        item.en.toLowerCase().includes(normalizedQuery)
+                    );
+                });
+
+                if (items.length === 0) return;
+                totalVisibleItems += items.length;
+
+                // Create Section Wrapper
+                const sectionEl = document.createElement("section");
+                sectionEl.className = "space-y-3";
+
+                // Section Header matching the classic printed menu aesthetic
+                sectionEl.innerHTML = `
+                    <div class="flex items-end justify-between border-b-2 ${catMeta.borderColor} pb-2 px-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">${catMeta.icon}</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-espresso-900">${catMeta.titleAr}</h2>
+                        </div>
+                        <span class="font-english text-xs sm:text-sm font-bold tracking-widest uppercase ${catMeta.accentColor}">
+                            ${catMeta.titleEn}
+                        </span>
+                    </div>
+                `;
+
+                // Items Grid (1 column on mobile, 2 columns on tablet/desktop just like the printed menu!)
+                const gridEl = document.createElement("div");
+                gridEl.className = "grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3";
+
+                items.forEach(item => {
+                    const qty = cart[item.id] || 0;
+                    const card = document.createElement("div");
+                    card.className = `group bg-cream-50 hover:bg-white rounded-2xl p-3.5 border transition-all duration-200 flex items-center justify-between gap-3 shadow-xs ${
+                        qty > 0 ? "border-gold-500 ring-1 ring-gold-500/30 bg-white" : "border-cream-300/80"
+                    }`;
+
+                    card.innerHTML = `
+                        <!-- Right: Arabic & English Names -->
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h3 class="text-base font-bold text-espresso-900 leading-snug">
+                                    ${item.ar}
+                                </h3>
+                                ${item.note ? `<span class="text-[10px] bg-tealaccent-600/10 text-tealaccent-700 px-2 py-0.5 rounded-full font-semibold">${item.note}</span>` : ""}
+                            </div>
+                            <p class="font-english text-xs sm:text-sm text-espresso-700/85 font-medium truncate mt-0.5" dir="ltr" style="text-align: right;">
+                                ${item.en}
+                            </p>
+                        </div>
+
+                        <!-- Left: Price & Add / Quantity Controls -->
+                        <div class="flex items-center gap-3 shrink-0">
+                            <div class="text-left">
+                                <span class="font-extrabold text-base sm:text-lg ${catMeta.accentColor}">${item.price}</span>
+                                <span class="text-[11px] font-semibold text-espresso-700 block -mt-1">${CAFE_CONFIG.currency}</span>
+                            </div>
+
+                            ${
+                                qty === 0
+                                    ? `<button 
+                                        onclick="updateItemQty('${item.id}', 1)" 
+                                        class="px-3.5 py-2 rounded-xl bg-espresso-900 hover:bg-gold-600 text-cream-50 text-xs sm:text-sm font-bold transition-colors flex items-center gap-1 shadow-xs active:scale-95 cursor-pointer"
+                                        aria-label="إضافة ${item.ar}">
+                                        <span>+</span>
+                                        <span>أضف</span>
+                                       </button>`
+                                    : `<div class="flex items-center bg-espresso-900 text-cream-50 rounded-xl p-1 shadow-sm">
+                                        <button 
+                                            onclick="updateItemQty('${item.id}', 1)" 
+                                            class="w-7 h-7 rounded-lg bg-gold-500 text-espresso-950 font-extrabold flex items-center justify-center hover:bg-gold-400 transition active:scale-90 cursor-pointer"
+                                            aria-label="زيادة الكمية">+</button>
+                                        <span class="w-7 text-center font-bold text-sm select-none">${qty}</span>
+                                        <button 
+                                            onclick="updateItemQty('${item.id}', -1)" 
+                                            class="w-7 h-7 rounded-lg bg-espresso-800 text-cream-100 font-extrabold flex items-center justify-center hover:bg-espresso-700 transition active:scale-90 cursor-pointer"
+                                            aria-label="تقليل الكمية">-</button>
+                                       </div>`
+                            }
+                        </div>
+                    `;
+                    gridEl.appendChild(card);
+                });
+
+                sectionEl.appendChild(gridEl);
+                menuContainer.appendChild(sectionEl);
+            });
+
+            // Toggle empty search state
+            if (totalVisibleItems === 0) {
+                emptySearchState.classList.remove("hidden");
+            } else {
+                emptySearchState.classList.add("hidden");
+            }
+        }
+
+        /**
+         * Add, Increment, or Decrement Item Quantity
+         */
+        window.updateItemQty = function(itemId, delta) {
+            const item = MENU_DATA.find(i => i.id === itemId);
+            if (!item) return;
+
+            const currentQty = cart[itemId] || 0;
+            const newQty = currentQty + delta;
+
+            if (newQty <= 0) {
+                delete cart[itemId];
+            } else {
+                cart[itemId] = newQty;
+                if (currentQty === 0 && delta > 0) {
+                    showToast(`تمت إضافة "${item.ar}" إلى طلبك`);
+                }
+            }
+
+            renderMenu();
+            updateCartUI();
+        };
+
+        /**
+         * Update Floating Bar & Cart Drawer Contents
+         */
+        function updateCartUI() {
+            const itemIds = Object.keys(cart);
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            cartItemsContainer.innerHTML = "";
+
+            if (itemIds.length === 0) {
+                floatingCartBar.classList.add("translate-y-full");
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-10">
+                        <div class="text-4xl mb-2">☕</div>
+                        <p class="font-bold text-espresso-900">سلة طلباتك فارغة حالياً</p>
+                        <p class="text-xs text-espresso-700 mt-1">اختر مشروباتك المفضلة من القائمة لإضافتها هنا</p>
+                    </div>
+                `;
+            } else {
+                floatingCartBar.classList.remove("translate-y-full");
+
+                itemIds.forEach(id => {
+                    const item = MENU_DATA.find(i => i.id === id);
+                    if (!item) return;
+                    const qty = cart[id];
+                    const subtotal = item.price * qty;
+
+                    totalCount += qty;
+                    totalPrice += subtotal;
+
+                    const row = document.createElement("div");
+                    row.className = "bg-white p-3 rounded-2xl border border-cream-300 flex items-center justify-between gap-3";
+                    row.innerHTML = `
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-bold text-sm text-espresso-900 truncate">${item.ar}</h4>
+                            <p class="text-xs text-espresso-700">
+                                ${item.price} ${CAFE_CONFIG.currency} × ${qty} = <span class="font-bold text-gold-600">${subtotal} ${CAFE_CONFIG.currency}</span>
+                            </p>
+                        </div>
+                        <div class="flex items-center bg-cream-100 border border-cream-300 rounded-xl p-1 shrink-0">
+                            <button onclick="updateItemQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-espresso-900 text-gold-400 font-bold flex items-center justify-center hover:bg-espresso-800">+</button>
+                            <span class="w-7 text-center font-bold text-sm text-espresso-900">${qty}</span>
+                            <button onclick="updateItemQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-espresso-900 border border-cream-300 font-bold flex items-center justify-center hover:bg-cream-200">-</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(row);
+                });
+            }
+
+            cartBadgeCount.textContent = totalCount;
+            floatingTotalPrice.textContent = totalPrice;
+            drawerTotalPrice.textContent = totalPrice;
+        }
+
+        /**
+         * Open & Close Cart Drawer
+         */
+        function openCartDrawer() {
+            cartModal.classList.remove("hidden");
+            // Trigger reflow for smooth transition
+            void cartModal.offsetWidth;
+            cartBackdrop.classList.remove("opacity-0");
+            cartBackdrop.classList.add("opacity-100");
+            cartDrawer.classList.remove("translate-y-full");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeCartDrawer() {
+            cartBackdrop.classList.remove("opacity-100");
+            cartBackdrop.classList.add("opacity-0");
+            cartDrawer.classList.add("translate-y-full");
+            document.body.style.overflow = "";
+            setTimeout(() => {
+                cartModal.classList.add("hidden");
+            }, 320);
+        }
+
+        /**
+         * Format Order & Redirect to WhatsApp
+         */
+        function sendOrderViaWhatsApp() {
+            const itemIds = Object.keys(cart);
+            if (itemIds.length === 0) {
+                showToast("يرجى إضافة مشروب واحد على الأقل أولاً", "⚠️");
+                return;
+            }
+
+            let totalPrice = 0;
+            let messageLines = [
+                `☕ *طلب جديد - ${CAFE_CONFIG.nameAr}*`,
+                `_${CAFE_CONFIG.nameEn}_`,
+                `━━━━━━━━━━━━━━━━━━`
+            ];
+
+            itemIds.forEach((id, index) => {
+                const item = MENU_DATA.find(i => i.id === id);
+                if (!item) return;
+                const qty = cart[id];
+                const subtotal = item.price * qty;
+                totalPrice += subtotal;
+
+                messageLines.push(`${index + 1}. *${item.ar}* (${item.en})`);
+                messageLines.push(`   الكمية: ${qty} × ${item.price} = *${subtotal} ${CAFE_CONFIG.currency}*`);
+            });
+
+            messageLines.push(`━━━━━━━━━━━━━━━━━━`);
+            messageLines.push(`💰 *الإجمالي الكلي: ${totalPrice} ${CAFE_CONFIG.currency}*`);
+
+            const tableVal = tableNumberInput.value.trim();
+            if (tableVal) {
+                messageLines.push(`🪑 *الطاولة / النوع:* ${tableVal}`);
+            }
+
+            const notesVal = orderNotesInput.value.trim();
+            if (notesVal) {
+                messageLines.push(`📝 *ملاحظات:* ${notesVal}`);
+            }
+
+            messageLines.push(`\nشكراً لكم! 🌟`);
+
+            const encodedMessage = encodeURIComponent(messageLines.join("\n"));
+            const whatsappUrl = `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, "_blank");
+        }
+
+        // ====================================================================
+        // EVENT LISTENERS
+        // ====================================================================
+
+        // Category Filter Tabs
+        categoryTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                categoryTabs.forEach(t => {
+                    t.classList.remove("bg-espresso-900", "text-gold-400", "shadow-sm");
+                    t.classList.add("bg-cream-200/70", "text-espresso-800");
+                });
+                tab.classList.remove("bg-cream-200/70", "text-espresso-800");
+                tab.classList.add("bg-espresso-900", "text-gold-400", "shadow-sm");
+
+                currentCategory = tab.dataset.category;
+                renderMenu();
+            });
+        });
+
+        // Search Input
+        searchInput.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            if (searchQuery.trim().length > 0) {
+                clearSearchBtn.classList.remove("hidden");
+            } else {
+                clearSearchBtn.classList.add("hidden");
+            }
+            renderMenu();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderMenu();
+        });
+
+        resetFilterBtn.addEventListener("click", () => {
+            searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            currentCategory = "all";
+            categoryTabs[0].click();
+        });
+
+        // Cart Drawer Controls
+        openCartBtn.addEventListener("click", openCartDrawer);
+        closeCartBtn.addEventListener("click", closeCartDrawer);
+        cartBackdrop.addEventListener("click", closeCartDrawer);
+
+        clearCartBtn.addEventListener("click", () => {
+            cart = {};
+            renderMenu();
+            updateCartUI();
+            closeCartDrawer();
+            showToast("تم إفراغ السلة", "🗑️");
+        });
+
+        whatsappOrderBtn.addEventListener("click", sendOrderViaWhatsApp);
+
+        // Initial Render
+        new QRCode(document.getElementById("menuQRCode"), {
+            text: "https://dowentowen.github.io/new-down-town-menu/",
+            width: 96,
+            height: 96,
+            colorDark: "#231B15",
+            colorLight: "#FDFBF7",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
