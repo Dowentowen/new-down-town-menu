@@ -10,7 +10,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     
     <script>
         tailwind.config = {
@@ -103,18 +102,13 @@
                 </div>
 
                 <!-- Left Side: Brand Logo / Name -->
-                <div class="flex items-center gap-3 bg-espresso-950/60 px-3 py-2 rounded-2xl border border-gold-500/25 shadow-inner">
-                    <div class="text-center sm:text-left">
-                        <span class="font-english text-2xl sm:text-3xl font-bold tracking-wide text-gold-400 lowercase block leading-none">
-                            new down town
-                        </span>
-                        <span class="text-[11px] text-cream-300/80 block mt-1 font-tajawal">
-                            قهوة مختصة • مشروبات ساخنة وباردة
-                        </span>
-                    </div>
-                    <div class="bg-cream-50 p-1.5 rounded-xl border border-gold-400/60 shrink-0">
-                        <div id="menuQRCode" class="w-[96px] h-[96px]" aria-label="QR code to open the drinks menu"></div>
-                    </div>
+                <div class="text-center sm:text-left bg-espresso-950/60 px-5 py-3 rounded-2xl border border-gold-500/25 shadow-inner">
+                    <span class="font-english text-2xl sm:text-3xl font-bold tracking-wide text-gold-400 lowercase block leading-none">
+                        new down town
+                    </span>
+                    <span class="text-[11px] text-cream-300/80 block mt-1 font-tajawal">
+                        قهوة مختصة • مشروبات ساخنة وباردة
+                    </span>
                 </div>
             </div>
 
@@ -760,14 +754,6 @@
         whatsappOrderBtn.addEventListener("click", sendOrderViaWhatsApp);
 
         // Initial Render
-        new QRCode(document.getElementById("menuQRCode"), {
-            text: "https://dowentowen.github.io/new-down-town-menu/",
-            width: 96,
-            height: 96,
-            colorDark: "#231B15",
-            colorLight: "#FDFBF7",
-            correctLevel: QRCode.CorrectLevel.H
-        });
         renderMenu();
         updateCartUI();
     </script>
